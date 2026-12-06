@@ -6,6 +6,10 @@ describe("environment validation", () => {
     DATABASE_URL: "postgresql://localhost/test",
     REDIS_URL: "redis://localhost:6379",
     ML_SERVICE_URL: "http://localhost:8000",
+    WEB_ORIGIN: "http://localhost:3000",
+    SMTP_HOST: "localhost",
+    SMTP_PORT: "1025",
+    EMAIL_FROM: "hello@rolelattice.local",
   };
   it("loads valid configuration", () =>
     expect(loadConfig(valid).API_PORT).toBe(4000));

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "RoleLattice",
-  description: "Career discovery, under construction",
+  description: "A more considered space for career discovery.",
 };
 
 export default function RootLayout({
@@ -11,7 +11,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-canvas text-brand-900 antialiased">
+      <body className="min-h-screen bg-canvas font-sans text-brand-900 antialiased">
         {children}
       </body>
     </html>

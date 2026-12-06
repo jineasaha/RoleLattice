@@ -1,9 +1,16 @@
 import { randomUUID } from "node:crypto";
-import express, { type ErrorRequestHandler } from "express";
+import express, { type ErrorRequestHandler, type Router } from "express";
 import { pinoHttp } from "pino-http";
 import type { Dependencies } from "./dependencies.js";
 
-export function createApp(dependencies: Dependencies) {
+export function serializeResponse(res: { statusCode: number }) {
+  return { statusCode: res.statusCode };
+}
+
+export function createApp(
+  dependencies: Pick<Dependencies, "checkDatabase" | "checkRedis" | "checkMl">,
+  authRouter?: Router,
+) {
   const app = express();
   app.disable("x-powered-by");
   app.use(
@@ -15,6 +22,7 @@ export function createApp(dependencies: Dependencies) {
           method: req.method,
           path: req.url?.split("?")[0],
         }),
+        res: serializeResponse,
         err: (error) => ({ name: error.name }),
       },
     }),
@@ -50,6 +58,8 @@ export function createApp(dependencies: Dependencies) {
     }
   });
 
+  if (authRouter) app.use("/api/v1/auth", authRouter);
+
   app.use((_req, res) => {
     res.status(404).json({
       code: "NOT_FOUND",
@@ -59,19 +69,31 @@ export function createApp(dependencies: Dependencies) {
   });
 
   const errorHandler: ErrorRequestHandler = (
-    error: Error & { status?: number },
+    error: Error & {
+      status?: number;
+      code?: string;
+      fieldErrors?: Record<string, string[]>;
+    },
     req,
     res,
     _next,
   ) => {
     req.log.error({ err: error }, "Request failed");
-    const invalidBody = error.status === 400;
-    res.status(invalidBody ? 400 : 503).json({
-      code: invalidBody ? "INVALID_REQUEST" : "SERVICE_UNAVAILABLE",
-      message: invalidBody
-        ? "Invalid request body"
-        : "A required service is unavailable",
+    const status =
+      error.status && [400, 401, 403, 404, 429].includes(error.status)
+        ? error.status
+        : 503;
+    const invalidBody = status === 400 && !error.code;
+    res.status(status).json({
+      code:
+        error.code ?? (invalidBody ? "INVALID_REQUEST" : "SERVICE_UNAVAILABLE"),
+      message: error.code
+        ? error.message
+        : invalidBody
+          ? "Invalid request body"
+          : "A required service is unavailable",
       requestId: res.locals.requestId,
+      ...(error.fieldErrors ? { fieldErrors: error.fieldErrors } : {}),
     });
   };
   app.use(errorHandler);

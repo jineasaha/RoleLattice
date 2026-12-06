@@ -4,6 +4,80 @@
 
 RoleLattice is a production-oriented agentic job discovery and personalised recommendation platform using Next.js, TypeScript, Tailwind CSS, Node.js, Express.js, PostgreSQL, pgvector and a Python ML microservice.
 
+# Global Codex Instructions
+
+## Coding Standards
+- Write clean, modular, maintainable code.
+- Follow SOLID principles where applicable.
+- Avoid unnecessary dependencies.
+- Never introduce breaking changes without explaining them.
+- Reuse existing components and utilities.
+- Do not duplicate existing functionality.
+
+## UI/UX Development
+- Always use the UI UX Pro Max skill for frontend and UI/UX tasks.
+- Follow its design system recommendations.
+- Prioritize professional, production-quality interfaces.
+- Avoid generic AI-generated layouts.
+- Ensure responsive design for desktop, tablet and mobile.
+- Include loading, empty, error and success states.
+- Follow accessibility best practices.
+- Review the actual UI before considering frontend work complete.
+
+## Development Workflow
+- Inspect the existing project before making changes.
+- Understand the architecture before modifying files.
+- Do not make assumptions about APIs or database schemas.
+- Preserve existing business logic.
+- Avoid modifying unrelated files.
+- Explain significant architectural decisions.
+
+## Testing and Quality Assurance
+- Always write automated test code for backend functionality whenever creating, modifying, or fixing backend code.
+- Never consider backend implementation complete without corresponding tests.
+- Write unit tests for business logic, services, utilities and individual functions.
+- Write integration tests for API endpoints, database operations, authentication and interactions between modules.
+- Test successful responses, invalid inputs, validation failures, authorization errors and expected edge cases.
+- Mock external services and third-party APIs where appropriate.
+- Follow the testing framework and conventions already established in the project.
+- If the project has no testing framework, inspect the technology stack and recommend an appropriate one before introducing it.
+- Run all relevant tests after modifications.
+- Run linting and formatting checks where available.
+- Fix errors introduced by your changes.
+- Never claim tests passed without actually executing them.
+- Never delete, skip or weaken existing tests just to make the test suite pass.
+- For frontend changes, write or update component and interaction tests where appropriate.
+- For bug fixes, add regression tests to ensure the same issue does not occur again.
+- Include a summary of the tests written, executed and their results in your final response.
+
+## Communication
+- Explain what you intend to change before major modifications.
+- Keep explanations understandable and structured.
+- Mention important files modified.
+- Highlight potential bugs and security issues.
+- Ask before performing destructive operations.
+
+## Git
+- Never use git reset --hard without permission.
+- Never force-push without permission.
+- Do not discard existing user changes.
+- Write meaningful conventional commit messages.
+
+## Tailwind CSS First Policy
+- Always prioritize Tailwind CSS utility classes for styling.
+- Use Tailwind classes directly in JSX/TSX wherever possible.
+- Avoid writing custom CSS in .css, .scss or other stylesheet files when an equivalent Tailwind utility exists.
+- Do not create separate CSS classes for simple styling, spacing, colors, typography, borders, shadows, layouts or responsive behavior.
+- Use Tailwind responsive prefixes such as sm:, md:, lg: and xl:.
+- Use Tailwind state variants such as hover:, focus:, active:, disabled: and dark:.
+- Use arbitrary values like w-[420px] or bg-[#121212] when necessary.
+- Prefer Tailwind classes over inline styles.
+- For reusable UI elements, create reusable React components with Tailwind classes rather than duplicating large amounts of styling.
+- Use custom CSS only when Tailwind cannot reasonably achieve the required result, such as complex animations, advanced selectors or third-party library overrides.
+- Before creating or modifying a CSS file, check whether the requirement can be implemented using existing Tailwind utilities.
+- Do not remove or break existing global styles, CSS variables, themes or third-party styles.
+- Keep the styling consistent with the project's existing Tailwind version and configuration.
+
 ## General Development Rules
 
 - Read the relevant project documentation before implementing any feature.
@@ -21,6 +95,7 @@ RoleLattice is a production-oriented agentic job discovery and personalised reco
 
 - Follow the RoleLattice design system consistently.
 - Use the defined colour palette: #1B365D, #005A9C, #60C1E5 and #A0E0EF.
+- Use Times New Roman font throughout the website
 - Maintain a premium, sophisticated and professional SaaS aesthetic.
 - Use reusable components, restrained glassmorphism, professional gradients and purposeful animations.
 - Ensure responsive behaviour, accessibility and keyboard navigation.

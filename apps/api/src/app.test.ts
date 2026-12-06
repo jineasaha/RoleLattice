@@ -1,17 +1,31 @@
 import { describe, expect, it, vi } from "vitest";
 import request from "supertest";
-import { createApp } from "./app.js";
+import { createApp, serializeResponse } from "./app.js";
 import type { Dependencies } from "./dependencies.js";
 
-function deps(overrides: Partial<Dependencies> = {}): Dependencies {
+type HealthDependencies = Pick<
+  Dependencies,
+  "checkDatabase" | "checkRedis" | "checkMl"
+>;
+
+function deps(overrides: Partial<HealthDependencies> = {}): HealthDependencies {
   return {
     checkDatabase: vi.fn().mockResolvedValue(undefined),
     checkRedis: vi.fn().mockResolvedValue(undefined),
     checkMl: vi.fn().mockResolvedValue(undefined),
-    close: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
 }
+
+it("does not serialize session cookies into response logs", () => {
+  const response = {
+    statusCode: 200,
+    getHeader: () => "rl_session=private-token",
+  };
+  const result = serializeResponse(response);
+  expect(result).toEqual({ statusCode: 200 });
+  expect(JSON.stringify(result)).not.toContain("private-token");
+});
 
 describe("health endpoints", () => {
   it("returns liveness independently of downstream services", async () => {

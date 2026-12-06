@@ -1,9 +1,24 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Times New Roman", Times, serif;
   --color-brand-900: #1b365d;
   --color-brand-700: #005a9c;
   --color-brand-400: #60c1e5;
   --color-brand-200: #a0e0ef;
   --color-canvas: #f5f8fc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

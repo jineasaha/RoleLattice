@@ -3,6 +3,8 @@ import { createClient } from "redis";
 import { loadConfig } from "./config.js";
 
 export type Dependencies = {
+  pool: Pool;
+  redis: ReturnType<typeof createClient>;
   checkDatabase: () => Promise<void>;
   checkRedis: () => Promise<void>;
   checkMl: () => Promise<void>;
@@ -23,6 +25,8 @@ export function createDependencies(
   redis.on("error", () => {});
 
   return {
+    pool,
+    redis,
     async checkDatabase() {
       await pool.query("SELECT 1");
     },
